@@ -24,10 +24,11 @@ jobs:
         env:
           RAILS_ENV: test
         run: |
-          bin/rails db:prepare
+          bin/rails db:create db:schema:load
           bin/rails test
           bin/rails db:seed
           bin/rails db:seed
+          bin/rails runner 'abort "Unexpected seed counts" unless [User.count, Category.count, Product.count, Order.count] == [3, 3, 8, 2]'
           bin/rails zeitwerk:check
       - name: Static security check
         run: bundle exec brakeman --no-pager -q

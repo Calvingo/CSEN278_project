@@ -1,0 +1,6 @@
+<%= form_with model: category, class: "stack-form", local: true do |form| %>
+  <%= render "shared/errors", record: category %>
+  <div><%= form.label :name %><%= form.text_field :name, required: true, maxlength: 60 %></div>
+  <div><%= form.label :description %><%= form.text_area :description, rows: 4, maxlength: 500 %></div>
+  <div class="form-actions"><%= form.submit category.persisted? ? "Update collection" : "Create collection", class: "button" %><%= link_to "Cancel", categories_path %></div>
+<% end %>

@@ -1,0 +1,20 @@
+<% page_title @product.name %>
+<div class="breadcrumbs"><%= link_to "Shop", products_path %> / <%= link_to @product.category.name, @product.category %> / <span><%= @product.name %></span></div>
+<section class="product-detail">
+  <div class="detail-art"><%= product_art(@product, loading: "eager") %></div>
+  <div class="detail-copy">
+    <%= link_to @product.category.name, @product.category, class: "eyebrow" %>
+    <h1><%= @product.name %></h1><p class="detail-price"><%= number_to_currency(@product.price) %></p>
+    <div class="description"><%= simple_format(@product.description) %></div>
+    <p class="stock-status"><span class="tiny-dot <%= 'out' unless @product.available? %>"></span><%= @product.available? ? "In stock · #{@product.stock} available" : "Currently sold out" %></p>
+    <%= form_with url: line_items_path, class: "add-to-cart", local: true do |form| %>
+      <%= form.hidden_field :product_id, value: @product.id %>
+      <div><%= form.label :quantity %><%= form.number_field :quantity, value: 1, min: 1, max: [@product.stock, 99].min, disabled: !@product.available? %></div>
+      <%= form.submit @product.available? ? "Add to Cart — #{number_to_currency(@product.price)}" : "Sold out", class: "button", disabled: !@product.available? %>
+    <% end %>
+    <div class="detail-shipping"><span>↗</span><div>Good things, delivered.<small>$5 flat shipping. Free on orders $75 or more.</small></div></div>
+    <% if current_user&.admin? %>
+      <div class="admin-actions"><span class="eyebrow">ADMIN TOOLS</span><%= link_to "Edit product", edit_product_path(@product), class: "button button-outline button-small" %><%= button_to "Delete product", @product, method: :delete, class: "text-button danger" %></div>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+<%= form_with model: product, class: "stack-form", local: true do |form| %>
+  <%= render "shared/errors", record: product %>
+  <div><%= form.label :name %><%= form.text_field :name, required: true, maxlength: 100 %></div>
+  <div><%= form.label :description %><%= form.text_area :description, rows: 5, required: true, maxlength: 3000 %></div>
+  <div><%= form.label :category_id, "Collection" %><%= form.collection_select :category_id, Category.alphabetical, :id, :name, { prompt: "Choose a collection" }, required: true %><small><%= link_to "Manage collections", categories_path %></small></div>
+  <div class="form-row"><div><%= form.label :price, "Price ($)" %><%= form.number_field :price, min: 0, max: 99999.99, step: "0.01", required: true %></div><div><%= form.label :stock, "Units in stock" %><%= form.number_field :stock, min: 0, max: 100000, required: true %></div></div>
+  <div><%= form.label :artwork, "Product illustration" %><%= form.select :artwork, Product::ARTWORKS.map { |art| [art.titleize, art] } %></div>
+  <div class="form-actions"><%= form.submit class: "button" %><%= link_to "Cancel", product.persisted? ? product_path(product) : products_path %></div>
+<% end %>

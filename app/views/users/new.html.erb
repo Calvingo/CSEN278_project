@@ -1,0 +1,10 @@
+<% page_title "Create an account" %>
+<section class="auth-layout"><div class="auth-intro"><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>A few good things.<br>All in one place.</h1><p>Create an account to check out and keep your order history close at hand.</p><span class="auth-flower" aria-hidden="true">✳</span></div><div class="auth-form"><h2>Join Fieldwork.</h2><p>Already part of the club? <%= link_to "Log in", login_path %></p>
+<%= form_with model: @user, class: "stack-form", local: true do |form| %>
+<%= render "shared/errors", record: @user %>
+<div><%= form.label :name, "Your name" %><%= form.text_field :name, required: true, maxlength: 80, autocomplete: "name" %></div>
+<div><%= form.label :email %><%= form.email_field :email, required: true, maxlength: 254, autocomplete: "email" %></div>
+<div><%= form.label :password %><%= form.password_field :password, required: true, minlength: 10, maxlength: 72, autocomplete: "new-password" %><small>At least 10 characters.</small></div>
+<div><%= form.label :password_confirmation, "Confirm password" %><%= form.password_field :password_confirmation, required: true, minlength: 10, maxlength: 72, autocomplete: "new-password" %></div>
+<%= form.submit "Create account", class: "button" %>
+<% end %></div></section>

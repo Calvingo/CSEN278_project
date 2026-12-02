@@ -1,0 +1,7 @@
+<% page_title "Log in" %>
+<section class="auth-layout"><div class="auth-intro"><span class="eyebrow">YOUR EVERYDAY, WELL CONSIDERED</span><h1>Good to have<br>you back.</h1><p>Your next favorite thing is waiting.</p><span class="auth-flower" aria-hidden="true">✳</span></div><div class="auth-form"><h2>Welcome back.</h2><p>New here? <%= link_to "Create an account", signup_path %></p>
+<%= form_with url: login_path, class: "stack-form", local: true do |form| %>
+<div><%= form.label :email %><%= form.email_field :email, value: params[:email], required: true, autocomplete: "email" %></div>
+<div><%= form.label :password %><%= form.password_field :password, required: true, autocomplete: "current-password" %></div>
+<%= form.submit "Log in", class: "button" %>
+<% end %></div></section>

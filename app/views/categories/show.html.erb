@@ -1,0 +1,4 @@
+<% page_title @category.name %>
+<div class="breadcrumbs"><%= link_to "Collections", categories_path %> / <span><%= @category.name %></span></div>
+<section class="page-section"><div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h1><%= @category.name %></h1><p><%= @category.description %></p></div><% if current_user&.admin? %><div class="actions"><%= link_to "Edit collection", edit_category_path(@category), class: "button button-outline button-small" %><%= button_to "Delete collection", @category, method: :delete, class: "text-button danger" %></div><% end %></div>
+<% if @products.any? %><div class="product-grid"><%= render partial: "products/product", collection: @products %></div><% else %><div class="empty-state"><h2>A little room for something new.</h2><p>There are no products in this collection yet.</p><%= link_to "Browse all products", products_path, class: "button button-outline" %></div><% end %></section>

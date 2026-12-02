@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for?(:title) ? "#{yield(:title)} | Fieldwork" : "Fieldwork — Good things for everyday work" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Thoughtful desk goods and everyday essentials. Explore the Fieldwork collection.">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= favicon_link_tag "mark.svg", type: "image/svg+xml" %>
+    <%= stylesheet_link_tag "application" %>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <%= link_to root_path, class: "brand", aria: { label: "Fieldwork home" } do %><span class="brand-mark">f.</span> fieldwork<span class="brand-dot">®</span><% end %>
+        <nav class="main-nav" aria-label="Main navigation">
+          <%= link_to "Shop", products_path, class: controller_name == "products" ? "active" : nil %>
+          <%= link_to "Collections", categories_path, class: controller_name == "categories" ? "active" : nil %>
+          <% if current_user %>
+            <%= link_to current_user.admin? ? "All orders" : "My orders", orders_path %>
+          <% end %>
+        </nav>
+        <div class="account-nav">
+          <% if current_user %>
+            <span class="account-name"><%= current_user.name.split.first %><%= " · Admin" if current_user.admin? %></span>
+            <%= button_to "Log out", logout_path, method: :delete, class: "text-button" %>
+          <% else %>
+            <%= link_to "Log in", login_path %>
+          <% end %>
+          <%= link_to cart_path, class: "cart-link" do %>Bag <span class="cart-count"><%= current_cart.item_count %></span><% end %>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="main-content">
+      <% flash.each do |kind, message| %>
+        <div class="flash <%= kind == "alert" ? "flash-error" : "flash-success" %>" role="<%= kind == "alert" ? "alert" : "status" %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+    </main>
+    <footer class="site-footer">
+      <div><%= link_to "fieldwork®", root_path, class: "footer-brand" %><p>Good things for everyday work.</p></div>
+      <div class="footer-links"><%= link_to "Shop all", products_path %><%= link_to "Collections", categories_path %><%= link_to "Your bag", cart_path %></div>
+      <p class="footer-note">Made for a more thoughtful everyday.<br>CSEN 278 · A student-built demo store.</p>
+    </footer>
+  </body>
+</html>

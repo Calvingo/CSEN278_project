@@ -1,0 +1,10 @@
+<article class="product-card">
+  <%= link_to product, class: "product-image-link", aria: { label: "View #{product.name}" } do %>
+    <%= product_art(product) %>
+    <% unless product.available? %><span class="stock-label">Sold out</span><% end %>
+    <span class="product-arrow" aria-hidden="true">↗</span>
+  <% end %>
+  <div class="product-meta"><span class="eyebrow"><%= product.category.name %></span><span class="price"><%= number_to_currency(product.price) %></span></div>
+  <h3><%= link_to product.name, product %></h3>
+  <p><%= truncate(product.description, length: 78) %></p>
+</article>

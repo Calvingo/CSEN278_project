@@ -1,0 +1,45 @@
+name: Rails checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_container:
+        description: Also build the Docker image
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4.13"
+          bundler-cache: true
+      - name: Database, application tests, and seed data
+        env:
+          RAILS_ENV: test
+        run: |
+          bin/rails db:prepare
+          bin/rails test
+          bin/rails db:seed
+          bin/rails db:seed
+          bin/rails zeitwerk:check
+      - name: Static security check
+        run: bundle exec brakeman --no-pager -q
+      - name: Production assets
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: "1"
+        run: bin/rails assets:precompile
+  container:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_container }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build production image
+        run: docker build -t fieldwork-ci .

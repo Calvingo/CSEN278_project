@@ -1,0 +1,5 @@
+<% page_title "Collections" %>
+<section class="page-section"><div class="section-heading"><div><span class="eyebrow">A PLACE FOR EVERYTHING</span><h1>The collections.</h1><p>Find the things that fit your everyday.</p></div><% if current_user&.admin? %><%= link_to "+ New collection", new_category_path, class: "button button-small" %><% end %></div>
+<div class="category-grid"><% @categories.each_with_index do |category, index| %><article class="category-card"><span class="category-number"><%= format('%02d', index + 1) %> /</span><h2><%= link_to category.name, category %></h2><p><%= category.description %></p><%= link_to "Explore #{pluralize(category.products.size, 'product')} ↗", category, class: "category-link" %></article><% end %></div>
+<% if @categories.empty? %><div class="empty-state"><h2>New collections are on their way.</h2><%= link_to "Browse the shop", products_path %></div><% end %>
+</section>

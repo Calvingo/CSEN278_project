@@ -1,0 +1,37 @@
+<% page_title "The everyday collection" %>
+<% unless @query.present? || @category %>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="tiny-dot"></span> THE EVERYDAY COLLECTION / 01</span>
+    <h1>Make room<br>for <em>good things.</em></h1>
+    <p>Thoughtful objects for your desk, your bag,<br class="desktop-break"> and everything in between.</p>
+    <a class="button" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+    <div class="hero-footnote"><span class="small-line"></span> Useful by nature. Considered by design.</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span class="hero-stamp">EVERYDAY<br>ESSENTIALS<br><b>✳</b></span>
+    <%= image_tag "still-life.svg", alt: "", width: 760, height: 600 %>
+    <div class="hero-caption"><span>Objects with a purpose.</span><span>FIELD NOTES — NO. 01</span></div>
+  </div>
+</section>
+<div class="values-strip"><span><b>01</b> Designed for daily life</span><span><b>02</b> Simple, useful essentials</span><span><b>03</b> A little less ordinary</span></div>
+<% end %>
+<section id="collection" class="collection-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">THE SHOP</span><h2><%= @category ? @category.name : (@query.present? ? "Find your next good thing." : "Everyday, well considered.") %></h2></div>
+    <% if current_user&.admin? %><%= link_to "+ New product", new_product_path, class: "button button-small" %><% else %><span class="section-note">A few good things. A world of possibility.</span><% end %>
+  </div>
+  <%= form_with url: products_path, method: :get, class: "filter-form", local: true do |form| %>
+    <div class="search-field"><%= form.label :q, "Search products", class: "sr-only" %><%= form.search_field :q, value: @query, placeholder: "Search the collection…", maxlength: 100 %></div>
+    <div><%= form.label :category_id, "Collection", class: "sr-only" %><%= form.select :category_id, options_from_collection_for_select(@categories, :id, :name, @category&.id), { include_blank: "All collections" } %></div>
+    <div><%= form.label :sort, "Sort products", class: "sr-only" %><%= form.select :sort, options_for_select([["Newest first", "newest"], ["Price: low to high", "price_low"], ["Price: high to low", "price_high"], ["Name: A–Z", "name"]], @sort) %></div>
+    <%= form.submit "Apply", class: "button button-small" %>
+  <% end %>
+  <div class="collection-meta"><span><%= pluralize(@products.size, "good thing") %><%= " matching “#{@query}”" if @query.present? %></span><% if @query.present? || @category %><%= link_to "Clear filters ×", products_path(anchor: "collection") %><% else %><span>Find your everyday favorites.</span><% end %></div>
+  <% if @products.any? %>
+    <div class="product-grid"><%= render partial: "product", collection: @products %></div>
+  <% else %>
+    <div class="empty-state"><h3>No products found.</h3><p>Try another name or collection.</p><%= link_to "View all products", products_path, class: "button button-outline" %></div>
+  <% end %>
+</section>
+<section class="closing-note"><span class="eyebrow">LESS, BUT BETTER.</span><p>The things you reach for,<br>day after day.</p><%= link_to "Meet the collections ↗", categories_path %></section>

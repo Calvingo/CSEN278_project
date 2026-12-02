@@ -14,7 +14,7 @@ All required local Option A behaviors passed. The selected additional feature is
 - Correction from this audit: order timestamps now use Pacific time and show PST/PDT. A regression test covers both daylight-saving seasons and the date difference around UTC midnight.
 - Browser checks use the running development app; automated tests use an isolated test database. The temporary QA customer/order is removed after verification and its stock change reversed; original sample users and orders are preserved.
 
-Docker and AWS verification are deferred at the user's request. The source repository is [Calvingo/CSEN278_project](https://github.com/Calvingo/CSEN278_project). The AWS deployment link remains a submission task, so this is a local feature audit, not a claim that the entire submission is finished.
+Docker and AWS verification were deferred at the time of this local audit. AWS was subsequently deployed and checked on December 1, as recorded below; Docker remains deferred. The source repository is [Calvingo/CSEN278_project](https://github.com/Calvingo/CSEN278_project).
 
 ## Option A
 
@@ -58,13 +58,24 @@ The ten general requirements were checked against the current models, controller
 | `db/seeds.rb` with meaningful sample data | 3 users, 3 categories, 8 products, 2 orders | Seed run and repeated seed run |
 | README title, description, features, associations, run/login instructions, limitations | README.md | Documentation review |
 | Push to GitHub | Source, README, screenshots, and Rails checks | [Public project repository](https://github.com/Calvingo/CSEN278_project) |
-| Deploy to AWS | Dockerfile, Compose, Caddy HTTPS, persistent storage, EC2 guide prepared | Docker/AWS verification deferred; not yet live |
+| Deploy to AWS | Native Ruby/Puma and Caddy on Amazon Linux 2023; SQLite outside the checkout; systemd services | Live HTTPS site, assets, sample logins, and access checks verified December 1 |
+
+## AWS verification — December 1, 2026
+
+- Live URL: [https://18.191.217.122](https://18.191.217.122). No Docker deployment is used.
+- Initial server seed output: **3 users, 3 categories, 8 products, 2 orders**. Assets compiled successfully, and the local health endpoint returned HTTP 200 after Rails started.
+- External checks: trusted HTTPS certificate; HTTP redirects to HTTPS; health, login, signup, and product detail pages respond successfully; the homepage shows eight products and all referenced stylesheets/images load.
+- All three accounts authenticate using the README passwords and log out successfully. The admin sees two orders and receives HTTP 200 for product creation. Alex and Sam each see one order and receive HTTP 403 for product creation.
+- Logged-out visitors are redirected to login for order history and cannot access product creation.
+- The full checkout and CRUD flows were verified in the local audit and automated tests. The AWS checks above do not claim a second complete live checkout/CRUD audit.
+- The README includes the live URL, shared classroom credentials, local seed commands, and a link to native EC2 operating instructions. Instructor SSH access is not needed to review the hosted app or seed a local copy.
 
 ## Final submission checklist
 
 - [x] GitHub repository link published; the public repository is accessible to the instructor.
 - [x] README included.
 - [x] Working local Rails app with meaningful seed data.
-- [ ] Working AWS URL and private production demo credentials provided to the instructor.
+- [x] Working AWS URL and verified classroom demo credentials documented in README.
+- [ ] Submit the repository and live URL through Camino.
 
-Screenshots or a short video are optional in the PDF. Do not claim that deployment is complete until the AWS URL is live and verified.
+Five screenshots are included in README. The remaining checklist item is the course submission itself.

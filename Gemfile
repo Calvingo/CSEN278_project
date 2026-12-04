@@ -13,6 +13,6 @@ group :development, :test do
 end
 
 group :test do
-  gem "minitest", "~> 5.25"
+  gem "minitest", "~> 6.1"
   gem "capybara"
 end
